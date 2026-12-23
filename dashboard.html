@@ -3,40 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VITALSENSE | Patient Dashboard</title>
+<title>VITALSENSE | Admin</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <main class="dashboard">
   <h1>VITALSENSE</h1>
-  <p>Patient Monitoring Dashboard</p>
+  <p>Administrator Dashboard</p>
+
+  <section class="ecg-box">
+    <h2>Admin Panel</h2>
+    <p>Welcome, Administrator!</p>
+    <p>Manage patient accounts and monitoring records.</p>
+  </section>
 
   <section class="vitals">
     <div class="vital-card">
-      <h3>Heart Rate</h3>
-      <p id="heartRate">-- BPM</p>
+      <h3>Total Patients</h3>
+      <p id="patientCount">0</p>
     </div>
 
     <div class="vital-card">
-      <h3>SpO₂</h3>
-      <p id="spo2">-- %</p>
+      <h3>ESP32 Status</h3>
+      <p id="deviceStatus">Checking...</p>
     </div>
 
     <div class="vital-card">
-      <h3>Temperature</h3>
-      <p id="temperature">-- °C</p>
+      <h3>Active Mode</h3>
+      <p id="activeModeDisplay">Idle</p>
+    </div>
+
+    <div class="vital-card">
+      <h3>Assigned Patient</h3>
+      <p id="assignedPatientDisplay">None</p>
     </div>
   </section>
 
   <section class="ecg-box">
-    <h2>ECG Monitoring</h2>
-    <p id="ecgStatus">Waiting for readings...</p>
+    <h2>Patient Assignment</h2>
+    <select id="patientSelect">
+      <option value="">Select a patient</option>
+    </select>
+    <button id="viewPatientButton">Assign Patient</button>
+  </section>
+
+  <section class="ecg-box">
+    <h2>Monitoring Modes</h2>
+    <button id="ecgModeButton">ECG Mode</button>
+    <button id="tempModeButton">Temperature Mode</button>
+    <button id="spo2ModeButton">SpO₂ Mode</button>
+    <p id="modeStatus">No mode selected</p>
+  </section>
+
+  <section class="ecg-box">
+    <h2>Emergency Controls</h2>
+    <button id="resetButton">Emergency Reset</button>
+    <p id="resetStatus"></p>
   </section>
 
   <button id="logoutButton">Log Out</button>
 </main>
 
-<script type="module" src="dashboard.js"></script>
+<script type="module" src="admin.js"></script>
+
 </body>
-</html>
+</html> 
