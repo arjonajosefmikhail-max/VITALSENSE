@@ -20,47 +20,51 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+const ADMIN_UID = "Jn7x8HwL4tgdhWKLzURcgiBqOKm1";
+
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 const message = document.getElementById("message");
 
-if (loginForm) {
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    try {
-      await signInWithEmailAndPassword(
-        auth,
-        document.getElementById("email").value,
-        document.getElementById("password").value
-      );
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
 
+    if (result.user.uid === ADMIN_UID) {
+      window.location.href = "admin.html";
+    } else {
       window.location.href = "dashboard.html";
-    } catch (error) {
-      message.textContent = "Login failed. Check your details.";
     }
-  });
-}
 
-if (registerForm) {
-  registerForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  } catch (error) {
+    message.textContent = "Login failed. Check your details.";
+  }
+});
 
-    try {
-      await createUserWithEmailAndPassword(
-        auth,
-        document.getElementById("registerEmail").value,
-        document.getElementById("registerPassword").value
-      );
+registerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-      await signOut(auth);
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      document.getElementById("registerEmail").value,
+      document.getElementById("registerPassword").value
+    );
 
-      message.textContent =
-        "Account created! Please wait for admin approval.";
-      registerForm.reset();
+    await signOut(auth);
 
-    } catch (error) {
-      message.textContent = error.message;
-    }
-  });
-}
+    message.textContent =
+      "Account created! Please wait for admin approval.";
+
+    registerForm.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
