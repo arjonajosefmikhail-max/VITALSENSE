@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITALSENSE | Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="dashboard">
+  <h1>VITALSENSE</h1>
+  <p>Administrator Dashboard</p>
+
+  <section class="ecg-box">
+    <h2>Admin Panel</h2>
+    <p>Welcome, Administrator!</p>
+    <p>Manage patient accounts and monitoring records.</p>
+  </section>
+
+  <section class="vitals">
+    <div class="vital-card">
+      <h3>Total Patients</h3>
+      <p id="patientCount">0</p>
+    </div>
+
+    <div class="vital-card">
+      <h3>Pending Approvals</h3>
+      <p id="pendingCount">0</p>
+    </div>
+  </section>
+
+  <button id="logoutButton">Log Out</button>
+</main>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
