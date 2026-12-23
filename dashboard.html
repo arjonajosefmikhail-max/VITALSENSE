@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITALSENSE | Patient Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="dashboard">
+  <h1>VITALSENSE</h1>
+  <p>Patient Monitoring Dashboard</p>
+
+  <section class="vitals">
+    <div class="vital-card">
+      <h3>Heart Rate</h3>
+      <p id="heartRate">-- BPM</p>
+    </div>
+
+    <div class="vital-card">
+      <h3>SpO₂</h3>
+      <p id="spo2">-- %</p>
+    </div>
+
+    <div class="vital-card">
+      <h3>Temperature</h3>
+      <p id="temperature">-- °C</p>
+    </div>
+  </section>
+
+  <section class="ecg-box">
+    <h2>ECG Monitoring</h2>
+    <p id="ecgStatus">Waiting for readings...</p>
+  </section>
+
+  <button id="logoutButton">Log Out</button>
+</main>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>
