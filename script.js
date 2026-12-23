@@ -43,7 +43,7 @@ loginForm.addEventListener("submit", async (event) => {
     }
 
   } catch (error) {
-    message.textContent = "Login failed. Check your details.";
+    message.textContent = error.code;
   }
 });
 
